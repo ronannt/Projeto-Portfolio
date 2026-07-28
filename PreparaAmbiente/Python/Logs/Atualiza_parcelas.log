@@ -185559,3 +185559,4 @@ mysql.connector.errors.InternalError: Unread result found
 2026-07-28 04:28:30,312 - INFO - Consultando pagamentos
 2026-07-28 04:28:30,522 - INFO - Parcelas atualizadas.
 2026-07-28 04:28:30,523 - INFO - Conexão fechada com sucesso.
+2026-07-28 05:25:56,960 - INFO - Consultado 439
