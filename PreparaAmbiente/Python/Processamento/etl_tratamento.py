@@ -8,7 +8,7 @@ import logging
 
 BASE = Path(__file__).parent.parent
 
-LOG_DIR = BASE / "Logs" / "ETL"
+LOG_DIR = BASE / "Logs"
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 
 logging.basicConfig(
@@ -25,8 +25,8 @@ class etl_tratamento:
 
         base = Path(__file__).parent.parent
         self.pasta = base / "Recebe_arquivo"
-        self.backup = base / "Backup"
-        self.processado = base / "Transforma_arquivo"
+        self.backup = base / "Backup_transformado"
+        self.processado = base / "Carga"
 
         for caminho in [
             self.pasta, self.backup, self.processado

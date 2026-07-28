@@ -41,8 +41,8 @@ CREATE TABLE pagamentos (
     valor_pago DECIMAL(12,2) NOT NULL,
     juros_pago DECIMAL(12,2) DEFAULT 0,
     desconto DECIMAL(12,2) DEFAULT 0,
-    forma_pagamento ENUM('Pix','Cartao','Boleto','Dinheiro') NOT NULL,
-    status_pagamento ENUM('Processando','Aprovado','Cancelado','Erro') NOT NULL,
+    forma_pagamento ENUM('Pix','Boleto','App') NOT NULL,
+    status_pagamento ENUM('Processando','Pago','Cancelado','Erro') NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 

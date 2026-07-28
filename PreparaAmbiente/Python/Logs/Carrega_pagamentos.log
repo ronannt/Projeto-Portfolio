@@ -1,0 +1,10 @@
+2026-07-27 21:54:33,127 - INFO - Iniciando processamento
+2026-07-27 21:54:33,127 - INFO - Inicializando carregamento de pagamentos...
+2026-07-27 21:54:33,128 - INFO - Diretório de processamento criado/verificado.
+2026-07-27 21:54:33,128 - INFO - Inicializando conexão com o banco de dados...
+2026-07-27 21:54:33,144 - INFO - Conexão estabelecida com sucesso.
+2026-07-27 21:54:33,151 - INFO - Arquivo Formatado_27-07-2026_20-00-05.csv carregado com sucesso
+2026-07-27 21:54:33,151 - INFO - Iniciando carga do arquivo Formatado_27-07-2026_20-00-05.csv
+2026-07-27 21:54:33,497 - INFO - Arquivo Formatado_27-07-2026_20-00-05.csv carregado com sucesso (1000 registros).
+2026-07-27 21:54:33,497 - INFO - Carga finalizada para o arquivo Formatado_27-07-2026_20-00-05.csv
+2026-07-27 21:54:33,498 - INFO - Arquivo movido para o Backup com sucesso: Formatado_27-07-2026_20-00-05.csv
