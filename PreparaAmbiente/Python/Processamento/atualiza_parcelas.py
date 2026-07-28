@@ -18,15 +18,15 @@ logging.basicConfig(
     format="%(asctime)s - %(levelname)s - %(message)s"
 )
 
-class atualiza_parcelas:
+class atualiza_db:
 
     def __init__(self):
+
+        self.consulta = "SELECT * FROM pagamentos WHERE data_pagamento >= '2026-01-01' AND data_pagamento < '2026-02-01';"
+        self.atualiza = "UPDATE parcelas SET status_parcela = %s WHERE id_parcela = %s;"
+
         try:
             logging.info("Inicializando atualizacao de parcelas...")
-
-            #base = Path(__file__).parent.parent
-
-            logging.info("Diretório de processamento criado/verificado.")
             logging.info("Inicializando conexão com o banco de dados...")
 
             self.conexao = mysql.connector.connect(
@@ -42,12 +42,66 @@ class atualiza_parcelas:
             logging.exception(f"Erro ao conectar no banco de dados: {erro}")
             raise
 
+    def executar(self):
+        if not self.consulta_pagamento():
+            return
+
+        if not self.atualiza_parcelas():
+            return
+
+        self.fecha_conexao()
+
+
+    def consulta_pagamento(self):
+        try:
+            self.status = []
+            logging.info("Consultando pagamentos")
+            self.cursor.execute(self.consulta)
+            self.resultado = self.cursor.fetchall()
+            for parcelas in self.resultado:
+                parcela_id = parcelas[1]
+                parcela_status = parcelas[7]
+                self.status.append((parcela_status, parcela_id))
+                
+            return True
+
+        except Exception as erro:
+            logging.exception(f"Erro ao consultar dados: {erro}")
+            return False
+
+    def atualiza_parcelas(self):
+        try:
+            self.cursor.executemany(self.atualiza, self.status)
+            self.conexao.commit()
+
+            logging.info(f"Parcelas atualizadas.")
+            return True
+        
+        except Exception as erro:
+            self.conexao.rollback()
+            logging.exception(f"Erro ao atualizars parcelas: {erro}")
+            return False
+
     def fecha_conexao(self):
           try:
-            self.conexao.close()
             self.cursor.close()
+            self.conexao.close()
             logging.info("Conexão fechada com sucesso.")
             return True
+          
           except Exception:
             logging.exception("Erro ao fechar conexao.")
             return False
+
+if __name__ == "__main__":
+
+    try:
+        logging.info("Iniciando processamento")
+
+        att = atualiza_db()
+        att.executar()
+
+    except Exception as erro:
+        logging.exception(
+            f"Erro crítico no ETL: {erro}"
+        )
