@@ -1,0 +1,26 @@
+2026-07-30 02:55:09,265 - INFO - Iniciando geração de relatorios
+2026-07-30 02:55:09,265 - INFO - Inicializando geração de relatorios...
+2026-07-30 02:55:09,266 - INFO - Conectando ao banco de dados...
+2026-07-30 02:55:09,352 - INFO - Conexao estabelecida.
+2026-07-30 02:55:09,352 - INFO - Consultando dados de indicadores financeiros.
+2026-07-30 02:55:09,353 - INFO - Gerando planilha de indicadores financeiros.
+2026-07-30 02:55:09,769 - INFO - Indicadores gerados: Pagamentos=1000, Total Pago=20167767.84, Juros=42545.01, Desconto=37484.86
+2026-07-30 02:55:09,769 - INFO - Planilha de indicadores financeiros gerada.
+2026-07-30 02:55:09,769 - ERROR - Erro crítico na geração de relatorios: 'gera_relatorios' object has no attribute 'fecha_conexao'
+Traceback (most recent call last):
+  File "d:\Projeto_Portfolio\PreparaAmbiente\Python\Processamento\gera_relatorios.py", line 105, in <module>
+    gera_rel.executar()
+    ~~~~~~~~~~~~~~~~~^^
+  File "d:\Projeto_Portfolio\PreparaAmbiente\Python\Processamento\gera_relatorios.py", line 53, in executar
+    self.fecha_conexao()
+    ^^^^^^^^^^^^^^^^^^
+AttributeError: 'gera_relatorios' object has no attribute 'fecha_conexao'
+2026-07-30 02:56:47,059 - INFO - Iniciando geração de relatorios
+2026-07-30 02:56:47,060 - INFO - Inicializando geração de relatorios...
+2026-07-30 02:56:47,060 - INFO - Conectando ao banco de dados...
+2026-07-30 02:56:47,079 - INFO - Conexao estabelecida.
+2026-07-30 02:56:47,079 - INFO - Consultando dados de indicadores financeiros.
+2026-07-30 02:56:47,080 - INFO - Gerando planilha de indicadores financeiros.
+2026-07-30 02:56:47,321 - INFO - Indicadores gerados: Pagamentos=1000, Total Pago=20167767.84, Juros=42545.01, Desconto=37484.86
+2026-07-30 02:56:47,321 - INFO - Planilha de indicadores financeiros gerada.
+2026-07-30 02:56:47,321 - INFO - Conexão fechada com sucesso.

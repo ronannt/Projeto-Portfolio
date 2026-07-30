@@ -118,8 +118,8 @@ class carrega_pagamentos:
             logging.info(f"Arquivo {self.arquivo.name} carregado com sucesso")
             return True
 
-        except Exception:
-            logging.exception("Erro ao ler dados")
+        except Exception as erro:
+            logging.exception(f"Erro ao ler dados: {erro}")
             return False
 
     def carrega_dados(self):
@@ -166,8 +166,8 @@ class carrega_pagamentos:
             if not self.move_backup():
                 return False
             return True
-        except Exception:
-            logging.exception(f"Erro ao carregar o registro {pagamento} do arquivo {self.arquivo.name}")
+        except Exception as erro:
+            logging.exception(f"Erro ao carregar o registro {pagamento} do arquivo {self.arquivo.name}: {erro}")
             return False
 
     def move_backup(self):

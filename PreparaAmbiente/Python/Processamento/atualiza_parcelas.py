@@ -89,8 +89,8 @@ class atualiza_db:
             logging.info("Conexão fechada com sucesso.")
             return True
           
-          except Exception:
-            logging.exception("Erro ao fechar conexao.")
+          except Exception as erro:
+            logging.exception(f"Erro ao fechar conexao: {erro}")
             return False
 
 if __name__ == "__main__":
