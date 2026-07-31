@@ -24,3 +24,229 @@ AttributeError: 'gera_relatorios' object has no attribute 'fecha_conexao'
 2026-07-30 02:56:47,321 - INFO - Indicadores gerados: Pagamentos=1000, Total Pago=20167767.84, Juros=42545.01, Desconto=37484.86
 2026-07-30 02:56:47,321 - INFO - Planilha de indicadores financeiros gerada.
 2026-07-30 02:56:47,321 - INFO - Conexão fechada com sucesso.
+2026-07-30 23:29:05,955 - INFO - Inicializando geração de relatorios...
+2026-07-30 23:29:05,955 - INFO - Conectando ao banco de dados...
+2026-07-30 23:29:06,029 - INFO - Conexao estabelecida.
+2026-07-30 23:29:06,029 - INFO - Consultando dados de indicadores financeiros.
+2026-07-30 23:29:06,030 - INFO - Consultando pagamentos.
+2026-07-30 23:29:06,031 - INFO - Consultando parcelas.
+2026-07-30 23:29:06,033 - INFO - Gerando Indicadores Financeiros.
+2026-07-30 23:29:06,034 - INFO - Indicadores gerados: Pagamentos=1000, Total Pago=20167767.84, Juros=42545.01, Desconto=37484.86
+2026-07-30 23:29:06,034 - INFO - Gerando Resumo Parcelas.
+2026-07-30 23:29:06,034 - ERROR - Erro ao gerar Resumo Parcelas: Shape of passed values is (2, 1), indices imply (2, 2)
+Traceback (most recent call last):
+  File "d:\Projeto_Portfolio\PreparaAmbiente\Python\Processamento\gera_relatorios.py", line 143, in gera_relatorio
+    self.df_parcelas = pd.DataFrame(self.result_parcelas, columns=colunas)
+                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\site-packages\pandas\core\frame.py", line 852, in __init__
+    mgr = ndarray_to_mgr(
+        data,
+    ...<3 lines>...
+        copy=copy,
+    )
+  File "D:\Python\Lib\site-packages\pandas\core\internals\construction.py", line 299, in ndarray_to_mgr
+    _check_values_indices_shape_match(values, index, columns)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\site-packages\pandas\core\internals\construction.py", line 372, in _check_values_indices_shape_match
+    raise ValueError(f"Shape of passed values is {passed}, indices imply {implied}")
+ValueError: Shape of passed values is (2, 1), indices imply (2, 2)
+2026-07-30 23:33:16,781 - INFO - Inicializando geração de relatorios...
+2026-07-30 23:33:16,781 - INFO - Conectando ao banco de dados...
+2026-07-30 23:33:16,797 - INFO - Conexao estabelecida.
+2026-07-30 23:33:16,797 - INFO - Consultando dados de indicadores financeiros.
+2026-07-30 23:33:16,798 - INFO - Consultando pagamentos.
+2026-07-30 23:33:16,799 - INFO - Consultando parcelas.
+2026-07-30 23:33:16,801 - INFO - Gerando Indicadores Financeiros.
+2026-07-30 23:33:16,802 - INFO - Indicadores gerados: Pagamentos=1000, Total Pago=20167767.84, Juros=42545.01, Desconto=37484.86
+2026-07-30 23:33:16,802 - INFO - Gerando Resumo Parcelas.
+2026-07-30 23:33:16,802 - ERROR - Erro ao gerar Resumo Parcelas: Shape of passed values is (2, 1), indices imply (2, 2)
+Traceback (most recent call last):
+  File "d:\Projeto_Portfolio\PreparaAmbiente\Python\Processamento\gera_relatorios.py", line 145, in gera_relatorio
+    self.df_parcelas = pd.DataFrame(self.result_parcelas, columns=[
+                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "Status Parcela",
+        ^^^^^^^^^^^^^^^^^
+        "Quantidade"])
+        ^^^^^^^^^^^^^^
+  File "D:\Python\Lib\site-packages\pandas\core\frame.py", line 852, in __init__
+    mgr = ndarray_to_mgr(
+        data,
+    ...<3 lines>...
+        copy=copy,
+    )
+  File "D:\Python\Lib\site-packages\pandas\core\internals\construction.py", line 299, in ndarray_to_mgr
+    _check_values_indices_shape_match(values, index, columns)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\site-packages\pandas\core\internals\construction.py", line 372, in _check_values_indices_shape_match
+    raise ValueError(f"Shape of passed values is {passed}, indices imply {implied}")
+ValueError: Shape of passed values is (2, 1), indices imply (2, 2)
+2026-07-30 23:34:16,537 - INFO - Inicializando geração de relatorios...
+2026-07-30 23:34:16,537 - INFO - Conectando ao banco de dados...
+2026-07-30 23:34:16,553 - INFO - Conexao estabelecida.
+2026-07-30 23:34:16,553 - INFO - Consultando dados de indicadores financeiros.
+2026-07-30 23:34:16,554 - INFO - Consultando pagamentos.
+2026-07-30 23:34:16,555 - INFO - Consultando parcelas.
+2026-07-30 23:34:16,557 - INFO - Gerando Indicadores Financeiros.
+2026-07-30 23:34:16,558 - INFO - Indicadores gerados: Pagamentos=1000, Total Pago=20167767.84, Juros=42545.01, Desconto=37484.86
+2026-07-30 23:34:16,558 - INFO - Gerando Resumo Parcelas.
+2026-07-30 23:34:16,558 - ERROR - Erro ao gerar Resumo Parcelas: Shape of passed values is (2, 1), indices imply (2, 2)
+Traceback (most recent call last):
+  File "d:\Projeto_Portfolio\PreparaAmbiente\Python\Processamento\gera_relatorios.py", line 145, in gera_relatorio
+    self.df_parcelas = pd.DataFrame(self.result_parcelas, columns=[
+                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "Status Parcela",
+        ^^^^^^^^^^^^^^^^^
+        "Quantidade"])
+        ^^^^^^^^^^^^^^
+  File "D:\Python\Lib\site-packages\pandas\core\frame.py", line 852, in __init__
+    mgr = ndarray_to_mgr(
+        data,
+    ...<3 lines>...
+        copy=copy,
+    )
+  File "D:\Python\Lib\site-packages\pandas\core\internals\construction.py", line 299, in ndarray_to_mgr
+    _check_values_indices_shape_match(values, index, columns)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\site-packages\pandas\core\internals\construction.py", line 372, in _check_values_indices_shape_match
+    raise ValueError(f"Shape of passed values is {passed}, indices imply {implied}")
+ValueError: Shape of passed values is (2, 1), indices imply (2, 2)
+2026-07-30 23:36:52,436 - INFO - Inicializando geração de relatorios...
+2026-07-30 23:36:52,436 - INFO - Conectando ao banco de dados...
+2026-07-30 23:36:52,452 - INFO - Conexao estabelecida.
+2026-07-30 23:36:52,452 - INFO - Consultando dados de indicadores financeiros.
+2026-07-30 23:36:52,453 - INFO - Consultando pagamentos.
+2026-07-30 23:36:52,454 - INFO - Consultando parcelas.
+2026-07-30 23:36:52,456 - INFO - Gerando Indicadores Financeiros.
+2026-07-30 23:36:52,457 - INFO - Indicadores gerados: Pagamentos=1000, Total Pago=20167767.84, Juros=42545.01, Desconto=37484.86
+2026-07-30 23:36:52,457 - INFO - Gerando Resumo Parcelas.
+2026-07-30 23:36:52,457 - ERROR - Erro ao gerar Resumo Parcelas: Shape of passed values is (2, 1), indices imply (2, 2)
+Traceback (most recent call last):
+  File "d:\Projeto_Portfolio\PreparaAmbiente\Python\Processamento\gera_relatorios.py", line 148, in gera_relatorio
+    self.df_parcelas = pd.DataFrame(self.result_parcelas, columns=[
+                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "Status Parcela",
+        ^^^^^^^^^^^^^^^^^
+        "Quantidade"])
+        ^^^^^^^^^^^^^^
+  File "D:\Python\Lib\site-packages\pandas\core\frame.py", line 852, in __init__
+    mgr = ndarray_to_mgr(
+        data,
+    ...<3 lines>...
+        copy=copy,
+    )
+  File "D:\Python\Lib\site-packages\pandas\core\internals\construction.py", line 299, in ndarray_to_mgr
+    _check_values_indices_shape_match(values, index, columns)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\site-packages\pandas\core\internals\construction.py", line 372, in _check_values_indices_shape_match
+    raise ValueError(f"Shape of passed values is {passed}, indices imply {implied}")
+ValueError: Shape of passed values is (2, 1), indices imply (2, 2)
+2026-07-30 23:38:47,411 - INFO - Inicializando geração de relatorios...
+2026-07-30 23:38:47,411 - INFO - Conectando ao banco de dados...
+2026-07-30 23:38:47,427 - INFO - Conexao estabelecida.
+2026-07-30 23:38:47,427 - INFO - Consultando dados de indicadores financeiros.
+2026-07-30 23:38:47,428 - INFO - Consultando pagamentos.
+2026-07-30 23:38:47,429 - INFO - Consultando parcelas.
+2026-07-30 23:38:47,431 - INFO - Gerando Indicadores Financeiros.
+2026-07-30 23:38:47,432 - INFO - Indicadores gerados: Pagamentos=1000, Total Pago=20167767.84, Juros=42545.01, Desconto=37484.86
+2026-07-30 23:38:47,432 - INFO - Gerando Resumo Parcelas.
+2026-07-30 23:38:47,432 - ERROR - Erro ao gerar Resumo Parcelas: Shape of passed values is (2, 1), indices imply (2, 2)
+Traceback (most recent call last):
+  File "d:\Projeto_Portfolio\PreparaAmbiente\Python\Processamento\gera_relatorios.py", line 145, in gera_relatorio
+    self.df_parcelas = pd.DataFrame(self.result_parcelas, columns=colunas)
+                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\site-packages\pandas\core\frame.py", line 852, in __init__
+    mgr = ndarray_to_mgr(
+        data,
+    ...<3 lines>...
+        copy=copy,
+    )
+  File "D:\Python\Lib\site-packages\pandas\core\internals\construction.py", line 299, in ndarray_to_mgr
+    _check_values_indices_shape_match(values, index, columns)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\site-packages\pandas\core\internals\construction.py", line 372, in _check_values_indices_shape_match
+    raise ValueError(f"Shape of passed values is {passed}, indices imply {implied}")
+ValueError: Shape of passed values is (2, 1), indices imply (2, 2)
+2026-07-31 00:01:34,594 - INFO - Inicializando geração de relatorios...
+2026-07-31 00:01:34,594 - INFO - Conectando ao banco de dados...
+2026-07-31 00:01:34,618 - INFO - Conexao estabelecida.
+2026-07-31 00:01:34,618 - INFO - Consultando dados de indicadores financeiros.
+2026-07-31 00:01:34,619 - INFO - Consultando pagamentos.
+2026-07-31 00:01:34,620 - INFO - Consultando parcelas.
+2026-07-31 00:01:34,623 - INFO - Gerando Indicadores Financeiros.
+2026-07-31 00:01:34,624 - INFO - Indicadores gerados: Pagamentos=1000, Total Pago=20167767.84, Juros=42545.01, Desconto=37484.86
+2026-07-31 00:01:34,624 - INFO - Gerando Resumo Parcelas.
+2026-07-31 00:01:34,624 - ERROR - Erro ao gerar Resumo Parcelas: not enough values to unpack (expected 2, got 1)
+Traceback (most recent call last):
+  File "d:\Projeto_Portfolio\PreparaAmbiente\Python\Processamento\gera_relatorios.py", line 145, in gera_relatorio
+    status_parcela, quantidade, = self.result_parcelas
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 2, got 1)
+2026-07-31 00:05:27,058 - INFO - Inicializando geração de relatorios...
+2026-07-31 00:05:27,058 - INFO - Conectando ao banco de dados...
+2026-07-31 00:05:27,073 - INFO - Conexao estabelecida.
+2026-07-31 00:05:27,074 - INFO - Consultando dados de indicadores financeiros.
+2026-07-31 00:05:27,075 - INFO - Consultando pagamentos.
+2026-07-31 00:05:27,076 - INFO - Consultando parcelas.
+2026-07-31 00:05:27,078 - INFO - Gerando Indicadores Financeiros.
+2026-07-31 00:05:27,079 - INFO - Indicadores gerados: Pagamentos=1000, Total Pago=20167767.84, Juros=42545.01, Desconto=37484.86
+2026-07-31 00:05:27,079 - INFO - Gerando Resumo Parcelas.
+2026-07-31 00:05:27,079 - ERROR - Erro ao gerar Resumo Parcelas: 2 columns passed, passed data had 1 columns
+Traceback (most recent call last):
+  File "D:\Python\Lib\site-packages\pandas\core\internals\construction.py", line 911, in _finalize_columns_and_data
+    columns = _validate_or_indexify_columns(contents, columns)
+  File "D:\Python\Lib\site-packages\pandas\core\internals\construction.py", line 958, in _validate_or_indexify_columns
+    raise AssertionError(
+        f"{len(columns)} columns passed, passed data had {len(content)} columns"
+    )
+AssertionError: 2 columns passed, passed data had 1 columns
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "d:\Projeto_Portfolio\PreparaAmbiente\Python\Processamento\gera_relatorios.py", line 144, in gera_relatorio
+    self.df_parcelas = pd.DataFrame([self.result_parcelas], columns=self.colunas_parcelas)
+                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\site-packages\pandas\core\frame.py", line 837, in __init__
+    arrays, columns, index = nested_data_to_arrays(
+                             ~~~~~~~~~~~~~~~~~~~~~^
+        # error: Argument 3 to "nested_data_to_arrays" has incompatible
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        dtype,
+        ^^^^^^
+    )
+    ^
+  File "D:\Python\Lib\site-packages\pandas\core\internals\construction.py", line 477, in nested_data_to_arrays
+    arrays, columns = to_arrays(data, columns, dtype=dtype)
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\site-packages\pandas\core\internals\construction.py", line 812, in to_arrays
+    content, columns = _finalize_columns_and_data(arr, columns, dtype)
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\site-packages\pandas\core\internals\construction.py", line 914, in _finalize_columns_and_data
+    raise ValueError(err) from err
+ValueError: 2 columns passed, passed data had 1 columns
+2026-07-31 00:21:37,269 - INFO - Inicializando geração de relatorios...
+2026-07-31 00:21:37,269 - INFO - Conectando ao banco de dados...
+2026-07-31 00:21:37,288 - INFO - Conexao estabelecida.
+2026-07-31 00:21:37,288 - INFO - Consultando dados de indicadores financeiros.
+2026-07-31 00:21:37,289 - INFO - Consultando pagamentos.
+2026-07-31 00:21:37,290 - INFO - Consultando parcelas.
+2026-07-31 00:21:37,293 - INFO - Gerando Indicadores Financeiros.
+2026-07-31 00:21:37,293 - INFO - Indicadores gerados: Pagamentos=1000, Total Pago=20167767.84, Juros=42545.01, Desconto=37484.86
+2026-07-31 00:21:37,293 - INFO - Gerando Resumo Parcelas.
+2026-07-31 00:21:37,294 - ERROR - Erro ao gerar Resumo Parcelas: list index out of range
+Traceback (most recent call last):
+  File "d:\Projeto_Portfolio\PreparaAmbiente\Python\Processamento\gera_relatorios.py", line 146, in gera_relatorio
+    logging.info(f"Quantidade de parcelas: {self.result_parcelas[1]} ")
+                                            ~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+2026-07-31 00:25:08,030 - INFO - Inicializando geração de relatorios...
+2026-07-31 00:25:08,030 - INFO - Conectando ao banco de dados...
+2026-07-31 00:25:08,047 - INFO - Conexao estabelecida.
+2026-07-31 00:25:08,047 - INFO - Consultando dados de indicadores financeiros.
+2026-07-31 00:25:08,048 - INFO - Consultando pagamentos.
+2026-07-31 00:25:08,049 - INFO - Consultando parcelas.
+2026-07-31 00:25:08,051 - INFO - Gerando Indicadores Financeiros.
+2026-07-31 00:25:08,052 - INFO - Indicadores gerados: Pagamentos=1000, Total Pago=20167767.84, Juros=42545.01, Desconto=37484.86
+2026-07-31 00:25:08,052 - INFO - Gerando Resumo Parcelas.
+2026-07-31 00:25:08,052 - INFO - Gerando Resumo Pagamentos.

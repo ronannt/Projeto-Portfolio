@@ -46,7 +46,7 @@ class carrega_pagamentos:
             self.cursor = self.conexao.cursor()
             logging.info("Conexão estabelecida com sucesso.")
 
-        except Exception as erro:
+        except mysql.connector.Error as erro:
             logging.exception(f"Erro ao conectar no banco de dados: {erro}")
             raise
 
@@ -58,8 +58,8 @@ class carrega_pagamentos:
             logging.info("Conexão com banco encerrada.")
             return True
 
-        except Exception:
-            logging.exception("Erro ao fechar conexão.")
+        except mysql.connector.Error as erro:
+            logging.exception(f"Erro ao fechar conexão. {erro}")
             return False
 
     def executar(self):

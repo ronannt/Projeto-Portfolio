@@ -39,7 +39,7 @@ class gera_relatorios:
             self.cursor = self.conexao.cursor()
             logging.info("Conexao estabelecida.")
             
-        except Exception as erro:
+        except mysql.connector.Error as erro:
             logging.exception(f"Erro ao conectar ao banco de dados: {erro}")
             raise
 
@@ -47,7 +47,13 @@ class gera_relatorios:
         if not self.consulta_financeiro():
             return
 
-        if not self.gera_financeiro():
+        if not self.consulta_pagamentos():
+                    return
+
+        if not self.consulta_parcelas():
+                    return
+
+        if not self.gera_relatorio():
             return
 
         self.fecha_conexao()
@@ -59,7 +65,7 @@ class gera_relatorios:
             logging.info("Conexão fechada com sucesso.")
             return True
           
-          except Exception as erro:
+          except mysql.connector.Error as erro:
             logging.exception(f"Erro ao fechar conexao: {erro}")
             return False
 
@@ -73,8 +79,8 @@ class gera_relatorios:
 
             return True
 
-        except Exception as erro:
-            logging.exception("Erro ao consultar dados.")
+        except mysql.connector.Error as erro:
+            logging.exception(f"Erro ao inserir registros no banco: {erro}")
             return False
         
     def consulta_parcelas(self):
@@ -82,25 +88,41 @@ class gera_relatorios:
             logging.info("Consultando parcelas.")
             self.cursor.execute(self.relatorio_parcelas)
             self.result_parcelas = self.cursor.fetchall()
+            self.colunas_parcelas = [coluna[0] for coluna in self.cursor.description]
             if not self.result_parcelas:
                 logging.info("Nenhum dado encontrado para o período.")
 
             return True
 
-        except Exception as erro:
+        except mysql.connector.Error as erro:
+            logging.exception("Erro ao consultar dados.")
+            return False
+
+    def consulta_pagamentos(self):
+        try:
+            logging.info("Consultando pagamentos.")
+            self.cursor.execute(self.relatorio_forma_pgmt)
+            self.result_pgmt = self.cursor.fetchall()
+            self.colunas_pagamentos = [c[0] for c in self.cursor.description]
+            if self.result_pgmt is None:
+                logging.info("Nenhum dado encontrado para o período.")
+
+            return True
+
+        except mysql.connector.Error as erro:
             logging.exception("Erro ao consultar dados.")
             return False
         
-    def gera_financeiro(self):
+    def gera_relatorio(self):
+        
         try:
             logging.info("Gerando Indicadores Financeiros.")
-            pagamentos, total_pago, total_juros, total_desconto = self.result_fin
             pagamentos, total_pago, total_juros, total_desconto = self.result_fin
             total_pago = total_pago or 0
             total_juros = total_juros or 0
             total_desconto = total_desconto or 0
             
-            pif = pd.DataFrame([self.result_fin], columns=[
+            self.df_financeiro = pd.DataFrame([self.result_fin], columns=[
                 "Quantidade Pagamentos",
                 "Total Pago",
                 "Total de Juros",
@@ -116,18 +138,46 @@ class gera_relatorios:
         except Exception as erro:
             logging.exception(f"Erro ao gerar Indicadores Financeiros: {erro}")
             return False
-        
+       
         try:
             logging.info("Gerando Resumo Parcelas.")
-            colunas = [coluna[0] for coluna in self.cursor.description]
-            
-            rsp = pd.DataFrame(self.result_parcelas, columns=colunas)
-
-            logging.info(f"Resumo Parcelas com {len(self.result_parcelas)} registros.")
-            return True
+            self.df_parcelas = pd.DataFrame(self.result_parcelas, columns=self.colunas_parcelas)
 
         except Exception as erro:
             logging.exception(f"Erro ao gerar Resumo Parcelas: {erro}")
+            return False
+        
+        try:
+            logging.info("Gerando Resumo Pagamentos.")
+
+            self.df_pagamentos = pd.DataFrame(self.result_pgmt, columns=self.colunas_pagamentos)
+
+        except Exception as erro:
+            logging.exception(f"Erro ao gerar Resumo Pagamentos: {erro}")
+            return False
+        
+        try:
+            with pd.ExcelWriter(self.dir_relatorios / "Relatorio_Mensal_01_2026.xlsx") as writer:
+                self.df_financeiro.to_excel(
+                    writer,
+                    sheet_name="Financeiro",
+                    index=False
+                )
+
+                self.df_parcelas.to_excel(
+                    writer,
+                    sheet_name="Parcelas",
+                    index=False
+                )
+
+                self.df_pagamentos.to_excel(
+                    writer,
+                    sheet_name="Pagamentos",
+                    index=False
+                )
+
+        except Exception as erro:
+            logging.exception(f"Erro ao gerar relatorio: {erro}")
             return False
 
 if __name__ == "__main__":

@@ -38,7 +38,7 @@ class atualiza_db:
             self.cursor = self.conexao.cursor()
             logging.info("Conexão estabelecida com sucesso.")
 
-        except Exception as erro:
+        except mysql.connector.Error as erro:
             logging.exception(f"Erro ao conectar no banco de dados: {erro}")
             raise
 
@@ -77,7 +77,7 @@ class atualiza_db:
             logging.info(f"Parcelas atualizadas.")
             return True
         
-        except Exception as erro:
+        except mysql.connector.Error as erro:
             self.conexao.rollback()
             logging.exception(f"Erro ao atualizars parcelas: {erro}")
             return False
@@ -89,7 +89,7 @@ class atualiza_db:
             logging.info("Conexão fechada com sucesso.")
             return True
           
-          except Exception as erro:
+          except mysql.connector.Error as erro:
             logging.exception(f"Erro ao fechar conexao: {erro}")
             return False
 
