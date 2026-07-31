@@ -3,14 +3,13 @@ from pathlib import Path
 
 class schema:
     def __init__(self):
-        self.arquivo = Path(__file__).parent.parent / "Cria_DB" / "schema.sql"
+        self.arquivo = Path(__file__).parent / "schema.sql"
         
         try:
             self.conexao = mysql.connector.connect(
                 host='localhost', 
                 user='root',
-                password='Password@123',
-                database='db_portfolio')
+                password='Password@123')
             self.conexao.autocommit = False
             self.cursor = self.conexao.cursor()
 
@@ -19,15 +18,32 @@ class schema:
             raise
 
     def executar(self):
-        pass
+        print("Iniciando Schema")
+        if not self.ler_schema():
+            return
+        if not self.executa_schema():
+            return
+        self.fecha_conexao()
+        return True
+
+    def fecha_conexao(self):
+          try:
+            self.cursor.close()
+            self.conexao.close()
+            return True
+          
+          except mysql.connector.Error as erro:
+            print(f"Erro ao fechar conexao: {erro}")
+            return False
 
     def ler_schema(self):
         try:
             with open(self.arquivo, "r", encoding="utf-8") as f:
                 self.sql = f.read()
+                return True
         except Exception as erro:
             print("Erro ao ler arquivo schema:", erro)
-            exit()
+            return False
 
     def executa_schema(self):
         try:
@@ -38,19 +54,15 @@ class schema:
                 if comando:
                     self.cursor.execute(comando)
             self.conexao.commit()
+            return True
         except mysql.connector.Error as erro:
             print("Erro MySQL:", erro)
             if self.conexao:
                 self.conexao.rollback()
+            return False
 
         except Exception as erro:
             if self.conexao:
                 self.conexao.rollback()
             print("Erro geral:", erro)
-
-        finally:
-            if self.cursor:
-                self.cursor.close()
-
-            if self.conexao and self.conexao.is_connected():
-                self.conexao.close()
+            return False
