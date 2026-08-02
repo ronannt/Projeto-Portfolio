@@ -92,16 +92,3 @@ class atualiza_db:
           except mysql.connector.Error as erro:
             logging.exception(f"Erro ao fechar conexao: {erro}")
             return False
-
-if __name__ == "__main__":
-
-    try:
-        logging.info("Iniciando processamento")
-
-        att = atualiza_db()
-        att.executar()
-
-    except Exception as erro:
-        logging.exception(
-            f"Erro crítico no ETL: {erro}"
-        )

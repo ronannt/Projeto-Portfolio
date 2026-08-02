@@ -2,50 +2,64 @@ import mysql.connector
 import pandas as pd
 from pathlib import Path
 
-try:
-    arquivo = Path(__file__).parent.parent / "Excel" / "Parcelas.csv"
-    tabela = pd.read_csv(arquivo)
-except Exception as erro:
-    print("Erro ao ler arquivo:", erro)
-    exit()
 
-try:
-    conexao = mysql.connector.connect(
-        host='localhost',
-        user='root',
-        password='Password@123',
-        database='db_portfolio'
-    )
-    cursor = conexao.cursor()
-except Exception as erro:
-    print("Erro ao conectar:", erro)
-    exit()
+class load_parcelas:
 
-for linha in tabela.itertuples():
-    try:
-        cursor.execute("""
-            INSERT INTO parcelas (
-                id_contrato,
-                numero_parcela,
-                valor_parcela,
-                data_vencimento,
-                status_parcela
-            )
-            VALUES (%s, %s, %s, %s, %s);
-        """, (
-            int(linha.id_contrato),
-            int(linha.numero_parcela),
-            float(linha.valor_parcela),
-            linha.data_vencimento,
-            linha.status
-        ))
+    def __init__(self):
+        self.base = Path(__file__).parent / "Excel"
+        self.arquivo = self.base / "Parcelas.csv"
+        self.insert_parcelas = "INSERT INTO parcelas (id_contrato, numero_parcela, valor_parcela, data_vencimento, status_parcela) VALUES (%s, %s, %s, %s, %s);"
 
-    except Exception as erro:
-        print(
-            f"Não foi possível inserir a parcela {linha.numero_parcela} "
-            f"do contrato {linha.id_contrato}. Erro: {erro}"
-        )
-        exit()
-conexao.commit()
-cursor.close()
-conexao.close()
+        try:
+            self.conexao = mysql.connector.connect(
+                host='localhost', 
+                user='root',
+                password='Password@123',
+                database='db_portfolio')
+            self.conexao.autocommit = False
+            self.cursor = self.conexao.cursor()
+
+        except mysql.connector.Error as erro:
+            print(f"Erro ao conectar no banco de dados: {erro}")
+            raise
+
+    def fecha_conexao(self):
+        try:
+            self.cursor.close()
+            self.conexao.close()
+            print("Conexão fechada com sucesso.")
+            return True
+            
+        except mysql.connector.Error as erro:
+            print(f"Erro ao fechar conexao: {erro}")
+            return False
+
+    def executar(self):
+        if not self.le_arquivo():
+            return
+        if not self.carrega_parcelas():
+            return
+        if not self.fecha_conexao():
+            return
+        
+    def le_arquivo(self):
+        try:
+            self.tabela = pd.read_csv(self.arquivo)
+            return True
+
+        except Exception as erro:
+            print("Erro ao ler arquivo:", erro)
+            raise
+
+    def carrega_parcelas(self):
+        try:
+            for linha in self.tabela.itertuples():
+                self.cursor.execute(self.insert_parcelas, (int(linha.id_contrato), int(linha.numero_parcela), float(linha.valor_parcela), linha.data_vencimento, linha.status))
+
+            self.conexao.commit()
+            return True
+
+        except mysql.connector.Error as erro:
+            self.conexao.rollback()
+            print(f"Erro ao inserir dados: {erro}")
+            return False

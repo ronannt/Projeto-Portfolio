@@ -25,16 +25,19 @@ class prepara_ambiente:
         if not gera_parcelas.parcelas().executar():
             return
         
-        '''if not gera_parcelas.parcelas().executar():
+        if not load_sql_clientes.load_clientes().executar():
             return
-        if not gera_parcelas.parcelas().executar():
+        
+        if not load_sql_veiculos.load_veiculos().executar():
             return
-        if not gera_parcelas.parcelas().executar():
+        
+        if not load_sql_contratos.load_contratos().executar():
             return
-        if not gera_parcelas.parcelas().executar():
+        
+        if not load_sql_parcelas.load_parcelas().executar():
             return
-
-        if not gera_pagamentos.pagamentos().executar():
+        
+        '''if not gera_pagamentos.pagamentos().executar():
             return'''
 
 if __name__ == "__main__":
