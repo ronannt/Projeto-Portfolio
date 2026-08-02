@@ -8,7 +8,7 @@ class load_veiculos:
     def __init__(self):
         self.base = Path(__file__).parent / "Excel"
         self.arquivo = self.base / "Veiculos.csv"
-        self.insert_veiculos = "INSERT INTO veiculos (id_veiculo, modelo, valor) VALUES (%s, %s, %s);"
+        self.insert_veiculos = "INSERT IGNORE INTO veiculos (id_veiculo, modelo, valor) VALUES (%s, %s, %s);"
 
         try:
             self.conexao = mysql.connector.connect(
@@ -35,12 +35,16 @@ class load_veiculos:
             return False
 
     def executar(self):
+        print("Iniciando load_sql_veiculos")
         if not self.le_arquivo():
-            return
+            return True
         if not self.carrega_veiculos():
-            return
+            return True
         if not self.fecha_conexao():
-            return
+            return True
+        print("Finalizando load_sql_veiculos")
+        print("-------------------------")
+        return True
         
     def le_arquivo(self):
         try:
@@ -53,7 +57,7 @@ class load_veiculos:
 
     def carrega_veiculos(self):
         try:
-            for linha in self.tabela.itertuples():
+            for linha in self.tabela.itertuples(index=False):
                 self.cursor.execute(self.insert_veiculos, (linha.id_veiculo, linha.modelo, int(linha.valor)))
 
             self.conexao.commit()

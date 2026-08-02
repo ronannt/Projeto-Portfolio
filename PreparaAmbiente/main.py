@@ -37,8 +37,8 @@ class prepara_ambiente:
         if not load_sql_parcelas.load_parcelas().executar():
             return
         
-        '''if not gera_pagamentos.pagamentos().executar():
-            return'''
+        if not gera_pagamentos.pagamentos().executar():
+            return
 
 if __name__ == "__main__":
 

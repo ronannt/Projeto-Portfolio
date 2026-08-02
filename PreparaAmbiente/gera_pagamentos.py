@@ -9,7 +9,7 @@ from pathlib import Path
 
 class pagamentos:
     def __init__(self):
-        self.base = Path(__file__).parent / "PreparaAmbiente" / "Excel"
+        self.base = Path(__file__).parent / "Excel"
         
         try:
             self.conexao = mysql.connector.connect(
@@ -25,12 +25,15 @@ class pagamentos:
             raise
 
     def executar(self):
+        print("Iniciando gera_pagamentos")
         if not self.le_dados():
-            return
+            return True
         if not self.gera_dados():
-            return
+            return True
         if not self.grava_arquivo():
-            return
+            return True
+        print("Finalizando gera_pagamentos")
+        print("-------------------------")
         return True
 
     def le_dados(self):

@@ -8,7 +8,7 @@ class load_clientes:
     def __init__(self):
         self.base = Path(__file__).parent / "Excel"
         self.arquivo = self.base / "Clientes.csv"
-        self.insert_clientes = "INSERT INTO clientes (id_cliente, nome, cpf) VALUES (%s, %s, %s);"
+        self.insert_clientes = "INSERT IGNORE INTO clientes (id_cliente, nome, cpf) VALUES (%s, %s, %s);"
 
         try:
             self.conexao = mysql.connector.connect(
@@ -35,12 +35,16 @@ class load_clientes:
             return False
 
     def executar(self):
+        print("Iniciando load_sql_clientes")
         if not self.le_arquivo():
-            return
+            return True
         if not self.carrega_clientes():
-            return
+            return True
         if not self.fecha_conexao():
-            return
+            return True
+        print("Finalizando load_sql_clientes")
+        print("-------------------------")
+        return True
         
     def le_arquivo(self):
         try:

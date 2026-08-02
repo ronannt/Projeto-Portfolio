@@ -18,11 +18,13 @@ class schema:
             raise
 
     def executar(self):
-        print("Iniciando Schema")
+        print("Iniciando schema_sql")
         if not self.ler_schema():
             return
         if not self.executa_schema():
             return
+        print("Finalizado schema_sql")
+        print("-------------------------")
         self.fecha_conexao()
         return True
 

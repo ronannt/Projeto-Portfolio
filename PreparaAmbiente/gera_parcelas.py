@@ -11,13 +11,15 @@ class parcelas:
         self.arquivo_contratos = self.base / "Contratos.csv"
 
     def executar(self):
-        print("Iniciando Parcelas")
+        print("Iniciando gera_parcelas")
         if not self.le_parcela():
             return
         if not self.gera_dados():
             return
         if not self.grava_arquivo():
             return
+        print("Finalizando gera_parcelas")
+        print("-------------------------")
         return True
 
 
@@ -25,6 +27,7 @@ class parcelas:
         try:
             self.tabela_contratos= pd.read_csv(self.arquivo_contratos)
             return True
+        
         except Exception as erro:
             print("Erro ao ler arquivo Contratos:", erro)
             return False
@@ -56,6 +59,7 @@ class parcelas:
 
             self.df = pd.DataFrame(parcelas)
             return True
+        
         except Exception as erro:
             print(f"Erro ao gerar arquivo: {erro}")
             return False
@@ -64,6 +68,7 @@ class parcelas:
         try:
             self.df.to_csv(self.base / "Parcelas.csv", index=False)
             return True
+        
         except ValueError as erro:
             print("Erro ao salvar:", erro)
             return False

@@ -11,7 +11,7 @@ class contratos:
         self.arquivo_veiculos = self.base / "Veiculos.csv"
 
     def executar(self):
-        print("Iniciando Contratos")
+        print("Iniciando gera_contratos")
         if not self.le_clientes():
             return
         if not self.le_veiculos():
@@ -20,6 +20,8 @@ class contratos:
             return
         if not self.grava_arquivo():
             return
+        print("Finalizando gera_contratos")
+        print("-------------------------")
         return True
 
     def le_clientes(self):    

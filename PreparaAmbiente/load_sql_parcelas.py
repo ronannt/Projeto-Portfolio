@@ -8,7 +8,7 @@ class load_parcelas:
     def __init__(self):
         self.base = Path(__file__).parent / "Excel"
         self.arquivo = self.base / "Parcelas.csv"
-        self.insert_parcelas = "INSERT INTO parcelas (id_contrato, numero_parcela, valor_parcela, data_vencimento, status_parcela) VALUES (%s, %s, %s, %s, %s);"
+        self.insert_parcelas = "INSERT IGNORE INTO parcelas (id_contrato, numero_parcela, valor_parcela, data_vencimento, status_parcela) VALUES (%s, %s, %s, %s, %s);"
 
         try:
             self.conexao = mysql.connector.connect(
@@ -35,12 +35,16 @@ class load_parcelas:
             return False
 
     def executar(self):
+        print("Iniciando load_sql_parcelas")
         if not self.le_arquivo():
-            return
+            return True
         if not self.carrega_parcelas():
-            return
+            return True
         if not self.fecha_conexao():
-            return
+            return True
+        print("Finalizado load_sql_parcelas")
+        print("-------------------------")
+        return True
         
     def le_arquivo(self):
         try:
