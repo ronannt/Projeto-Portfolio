@@ -7,6 +7,7 @@ import load_sql_clientes
 import load_sql_veiculos
 import load_sql_contratos
 import load_sql_parcelas
+from conexao_db import conectar
 
 
 class prepara_ambiente:
@@ -15,8 +16,11 @@ class prepara_ambiente:
         self.base = Path(__file__).parent.parent
 
     def executar(self):
+        conexao = conectar()
+        cursor = conexao.cursor()
 
-        if not sql_schema.schema().executar():
+
+        if not sql_schema.schema(conexao, cursor).executar():
             return
 
         if not gera_contratos.contratos().executar():
@@ -25,19 +29,19 @@ class prepara_ambiente:
         if not gera_parcelas.parcelas().executar():
             return
         
-        if not load_sql_clientes.load_clientes().executar():
+        if not load_sql_clientes.load_clientes(conexao, cursor).executar():
             return
         
-        if not load_sql_veiculos.load_veiculos().executar():
+        if not load_sql_veiculos.load_veiculos(conexao, cursor).executar():
             return
         
-        if not load_sql_contratos.load_contratos().executar():
+        if not load_sql_contratos.load_contratos(conexao, cursor).executar():
             return
         
-        if not load_sql_parcelas.load_parcelas().executar():
+        if not load_sql_parcelas.load_parcelas(conexao, cursor).executar():
             return
         
-        if not gera_pagamentos.pagamentos().executar():
+        if not gera_pagamentos.pagamentos(conexao, cursor).executar():
             return
 
 if __name__ == "__main__":

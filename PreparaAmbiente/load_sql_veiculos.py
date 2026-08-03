@@ -5,7 +5,7 @@ from pathlib import Path
 
 class load_veiculos:
 
-    def __init__(self):
+    def __init__(self, conexao, cursor):
         self.base = Path(__file__).parent / "Excel"
         self.arquivo = self.base / "Veiculos.csv"
         self.insert_veiculos = "INSERT IGNORE INTO veiculos (id_veiculo, modelo, valor) VALUES (%s, %s, %s);"
@@ -23,24 +23,11 @@ class load_veiculos:
             print(f"Erro ao conectar no banco de dados: {erro}")
             raise
 
-    def fecha_conexao(self):
-        try:
-            self.cursor.close()
-            self.conexao.close()
-            print("Conexão fechada com sucesso.")
-            return True
-            
-        except mysql.connector.Error as erro:
-            print(f"Erro ao fechar conexao: {erro}")
-            return False
-
     def executar(self):
         print("Iniciando load_sql_veiculos")
         if not self.le_arquivo():
             return True
         if not self.carrega_veiculos():
-            return True
-        if not self.fecha_conexao():
             return True
         print("Finalizando load_sql_veiculos")
         print("-------------------------")

@@ -8,17 +8,13 @@ from pathlib import Path
 
 
 class pagamentos:
-    def __init__(self):
+    def __init__(self, conexao, cursor):
         self.base = Path(__file__).parent / "Excel"
         
         try:
-            self.conexao = mysql.connector.connect(
-                host='localhost', 
-                user='root',
-                password='Password@123',
-                database='db_portfolio')
+            self.conexao = conexao
             self.conexao.autocommit = False
-            self.cursor = self.conexao.cursor()
+            self.cursor = cursor
 
         except mysql.connector.Error as erro:
             print(f"Erro ao conectar no banco de dados: {erro}")

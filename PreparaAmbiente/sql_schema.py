@@ -2,16 +2,13 @@ import mysql.connector
 from pathlib import Path
 
 class schema:
-    def __init__(self):
+    def __init__(self, conexao, cursor):
         self.arquivo = Path(__file__).parent / "schema.sql"
         
         try:
-            self.conexao = mysql.connector.connect(
-                host='localhost', 
-                user='root',
-                password='Password@123')
+            self.conexao = conexao
             self.conexao.autocommit = False
-            self.cursor = self.conexao.cursor()
+            self.cursor = cursor
 
         except mysql.connector.Error as erro:
             print(f"Erro ao conectar no banco de dados: {erro}")
@@ -25,18 +22,7 @@ class schema:
             return
         print("Finalizado schema_sql")
         print("-------------------------")
-        self.fecha_conexao()
         return True
-
-    def fecha_conexao(self):
-          try:
-            self.cursor.close()
-            self.conexao.close()
-            return True
-          
-          except mysql.connector.Error as erro:
-            print(f"Erro ao fechar conexao: {erro}")
-            return False
 
     def ler_schema(self):
         try:
