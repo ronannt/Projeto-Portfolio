@@ -21,24 +21,26 @@ class pagamentos:
             raise
 
     def executar(self):
+        data_vencimento = datetime(2026, 1, 20)
+        data_inicial = data_vencimento.date()
         print("Iniciando gera_pagamentos")
-        if not self.le_dados():
-            return True
-        if not self.gera_dados():
-            return True
-        if not self.grava_arquivo():
-            return True
+
+        for v in range (24):
+            if not self.le_dados(data_inicial):
+                return True
+            if not self.gera_dados():
+                return True
+            if not self.grava_arquivo(data_inicial):
+                return True
+            data_inicial = data_inicial + relativedelta(months=1)
         print("Finalizando gera_pagamentos")
         print("-------------------------")
         return True
 
-    def le_dados(self):
+    def le_dados(self, data_inicial):
         try:
-            data_vencimento = datetime(2026, 1, 20)
-            self.data_inicial = data_vencimento.date()
-
             for c in range(24):
-                consulta = (f"SELECT parcelas.id_parcela, parcelas.valor_parcela, parcelas.data_vencimento, contratos.taxa_juros FROM db_portfolio.parcelas JOIN db_portfolio.contratos ON parcelas.id_contrato = contratos.id_contrato WHERE parcelas.data_vencimento = '{self.data_inicial}';")
+                consulta = (f"SELECT parcelas.id_parcela, parcelas.valor_parcela, parcelas.data_vencimento, contratos.taxa_juros FROM db_portfolio.parcelas JOIN db_portfolio.contratos ON parcelas.id_contrato = contratos.id_contrato WHERE parcelas.data_vencimento = '{data_inicial}';")
                 self.cursor.execute(consulta)
                 self.resultado = self.cursor.fetchall()
                 self.quantidade = len(self.resultado)
@@ -53,9 +55,8 @@ class pagamentos:
             dcm = Decimal("0.01")
             self.pagamentos = []
 
-            for r in range(self.quantidade):
+            for id_parcela, valor, data, taxa in self.resultado:
 
-                id_parcela, valor, data, taxa = self.resultado[r]
                 valor = Decimal(valor)
 
                 diferenca = random.randint(-5, 5)
@@ -95,11 +96,10 @@ class pagamentos:
             print(f"Erro ao gerar dados: {erro}")
             return False
 
-    def grava_arquivo(self):
+    def grava_arquivo(self, data_inicial):
         try:
             df = pd.DataFrame(self.pagamentos)
-            df.to_csv(self.base / "Pagamentos" / f"Pagamentos_{self.data_inicial.strftime("%Y-%m")}.csv", index=False)
-            self.data_inicial = self.data_inicial + relativedelta(months=1)
+            df.to_csv(self.base / "Pagamentos" / f"Pagamentos_{data_inicial.strftime("%Y-%m")}.csv", index=False)
             return True
         
         except Exception as erro:
