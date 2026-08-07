@@ -250,3 +250,7 @@ IndexError: list index out of range
 2026-07-31 00:25:08,052 - INFO - Indicadores gerados: Pagamentos=1000, Total Pago=20167767.84, Juros=42545.01, Desconto=37484.86
 2026-07-31 00:25:08,052 - INFO - Gerando Resumo Parcelas.
 2026-07-31 00:25:08,052 - INFO - Gerando Resumo Pagamentos.
+2026-08-06 19:49:58,941 - INFO - Inicializando Backup
+2026-08-06 19:49:58,941 - INFO - Iniciando Dump
+2026-08-06 19:52:35,198 - INFO - Inicializando Backup
+2026-08-06 19:52:35,199 - INFO - Iniciando Dump

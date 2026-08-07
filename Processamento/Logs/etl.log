@@ -10,3 +10,4 @@
 2026-07-27 20:00:05,322 - INFO - Arquivo transformado com sucesso: Pagamentos_2026-01.csv
 2026-07-27 20:00:05,326 - INFO - Arquivo formatado salvo Formatado_27-07-2026_20-00-05.csv
 2026-07-27 20:00:05,328 - INFO - Arquivo movido para o Backup com sucesso: Pagamentos_2026-01.csv
+2026-08-05 04:31:55,784 - INFO - Inicializando ETL
